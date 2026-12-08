@@ -44,4 +44,4 @@ export const hydroGreenhouses = [
 
 export const organicGreenhouses = ["O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8", "O9", "O10", "O11", "O12", "O13", "O14", "O15", "O16", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12"] as const;
 
-export const kangkungOnlyGreenhouses: readonly string[] = ["A2", "B2", "B4", "B5", "B12", "C2"];
+export const kangkungOnlyGreenhouses: readonly string[] = ["A2", "B2", "B4", "B5", "B12", "C2", "E"];
