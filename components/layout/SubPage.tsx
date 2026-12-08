@@ -16,14 +16,13 @@ export default function SubPage({ eyebrow, title, compact = false, children }: S
     <main className={`${PAGE_BACKGROUND} ${compact ? "flex flex-col" : ""}`}>
       <Header />
 
-      <div className={`mx-auto w-full max-w-3xl px-4 sm:px-6 ${compact ? "flex flex-1 flex-col pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:pt-6" : "py-6 pb-14 sm:py-8 sm:pb-16"}`}>
+      <div className={`mx-auto w-full max-w-3xl px-3 sm:px-6 ${compact ? "flex flex-1 flex-col pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:pt-6" : "py-5 pb-14 sm:py-8 sm:pb-16"}`}>
         {compact ? (
           <h2 className="sr-only">{title}</h2>
         ) : (
-          <section className="mb-5">
+          <section className="mb-4">
             <p className={LABEL}>{eyebrow}</p>
-            <h2 className="mt-2 text-[2rem] font-black leading-[1.05] tracking-[-0.04em] sm:text-4xl">{title}</h2>
-            <div className="mt-4 h-1 w-10 bg-emerald-600" />
+            <h2 className="mt-1 text-[1.45rem] font-extrabold tracking-[-0.035em] text-[#17251D] dark:text-white sm:text-2xl">{title}</h2>
           </section>
         )}
 

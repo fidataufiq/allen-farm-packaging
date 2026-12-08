@@ -19,6 +19,54 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Animasi halaman status (konstruksi / maintenance / error) */
+@theme {
+  --animate-tape: tape 1.2s linear infinite;
+  --animate-hammer: hammer 1.4s ease-in-out infinite;
+  --animate-pane: pane 6s ease-out infinite;
+
+  /* Geser tepat satu periode garis miring (24px / sin 45°) supaya mulus */
+  @keyframes tape {
+    to {
+      transform: translateX(-33.94px);
+    }
+  }
+
+  @keyframes hammer {
+    0%,
+    45%,
+    100% {
+      transform: rotate(28deg);
+    }
+    58% {
+      transform: rotate(-22deg);
+    }
+    64% {
+      transform: rotate(-12deg);
+    }
+    70% {
+      transform: rotate(-22deg);
+    }
+  }
+
+  @keyframes pane {
+    0% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+    8%,
+    88% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    96%,
+    100% {
+      opacity: 0;
+      transform: scaleY(1);
+    }
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

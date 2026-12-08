@@ -44,24 +44,26 @@ export default function Header({ hasSelection = false, onReset }: HeaderProps) {
               AF
             </Link>
 
-            {/* Judul → buka / tutup menu */}
-            <button type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="app-menu" aria-label="Buka menu" className="flex min-w-0 items-center gap-2 py-1 text-left">
+            {/* Judul + tombol "Menu" / "Tutup" → buka / tutup menu */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="app-menu"
+              aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+              className="flex min-h-11 min-w-0 items-center gap-2 text-left"
+            >
               <span className="min-w-0">
                 <span className="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#278052] dark:text-emerald-400">Allen Farm</span>
                 <span className="block truncate text-base font-black leading-tight sm:text-lg">Packaging Report</span>
               </span>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className={`h-4 w-4 shrink-0 text-[#278052] transition-transform duration-300 dark:text-emerald-400 ${menuOpen ? "rotate-180" : ""}`}
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
+
+              <span className="flex shrink-0 items-center gap-1 rounded-md border border-[#278052]/40 px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#278052] dark:border-emerald-400/40 dark:text-emerald-400">
+                {menuOpen ? "Tutup" : "Menu"}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3.5 w-3.5">
+                  {menuOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="m6 9 6 6 6-6" />}
+                </svg>
+              </span>
             </button>
           </div>
 

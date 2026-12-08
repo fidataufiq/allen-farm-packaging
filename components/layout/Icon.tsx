@@ -17,6 +17,12 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M9 4v13.5M15 6.5V20" />
     </>
   ),
+  package: (
+    <>
+      <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
+      <path d="m3 8 9 5 9-5M12 13v8" />
+    </>
+  ),
   calculator: (
     <>
       <rect x="4" y="3" width="16" height="18" rx="2" />

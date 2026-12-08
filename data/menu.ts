@@ -1,4 +1,4 @@
-export type MenuIcon = "home" | "map" | "calculator" | "globe";
+export type MenuIcon = "home" | "map" | "package" | "calculator" | "globe";
 
 export type MenuItem = {
   label: string;
@@ -10,23 +10,35 @@ export type MenuItem = {
 
 export type MenuSection = {
   title: string;
+  // large: label besar untuk fitur utama · compact: baris kecil untuk pelengkap
+  style: "large" | "compact";
   items: MenuItem[];
 };
 
 export const MENU_SECTIONS: MenuSection[] = [
   {
-    title: "Alat",
+    title: "Laporan",
+    style: "large",
     items: [
       { label: "Beranda", description: "Laporan panen harian", href: "/", icon: "home" },
-      { label: "Denah Greenhouse", description: "Posisi tiap greenhouse", href: "/denah", icon: "map" },
-      { label: "Kalkulator Pack", description: "Berat panen jadi jumlah pack", href: "/kalkulator", icon: "calculator" },
+      { label: "Denah", description: "Posisi tiap greenhouse", href: "/denah", icon: "map" },
     ],
   },
   {
-    title: "Projek",
+    title: "Hitung",
+    style: "large",
     items: [
-      // Ganti dengan alamat website utamamu
-      { label: "Website Utama", description: "Kumpulan projek lainnya", href: "https://example.com", icon: "globe", external: true },
+      { label: "Kalkulator Pack", description: "Berat panen → jumlah pack", href: "/kalkulator", icon: "package" },
+      { label: "Kalkulator", description: "Hitung biasa, ada kurung", href: "/kalkulator-biasa", icon: "calculator" },
+    ],
+  },
+  {
+    // Bagian terakhir juga menampung saklar mode gelap
+    title: "Lainnya",
+    style: "compact",
+    items: [
+      // Ganti ke alamat asli bila web utama sudah jadi, lalu tambahkan external: true
+      { label: "Website Utama", description: "Segera hadir", href: "/segera", icon: "globe" },
     ],
   },
 ];
