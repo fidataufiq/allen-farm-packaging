@@ -34,6 +34,7 @@ export const hydroGreenhouses = [
   "C8",
   "C9",
   "C10",
+  "C11",
 
   "E",
 
