@@ -17,7 +17,7 @@ const PANEL_SURFACE = "bg-[radial-gradient(ellipse_at_top_right,rgba(120,183,133
 
 const GROUP_LABEL = "flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-300";
 
-const ROW_BASE = "flex w-full items-center gap-3 border-b border-white/10 py-2 text-left transition-colors active:bg-white/5";
+const ROW_BASE = "flex w-full items-center gap-3 border-b border-white/10 py-1.5 text-left transition-colors active:bg-white/5";
 
 // Urutan kemunculan tiap baris (untuk animasi berurutan), dihitung sekali
 const ITEM_ORDER: Record<string, number> = Object.fromEntries(MENU_SECTIONS.flatMap((section) => section.items).map((item, index) => [item.label, index]));
@@ -32,7 +32,7 @@ type RevealProps = {
 // Baris muncul berurutan dari bawah saat menu dibuka
 function Reveal({ open, order, children }: RevealProps) {
   return (
-    <div className={`transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`} style={{ transitionDelay: open ? `${80 + order * 45}ms` : "0ms" }}>
+    <div className={`transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`} style={{ transitionDelay: open ? `${80 + order * 40}ms` : "0ms" }}>
       {children}
     </div>
   );
@@ -74,10 +74,10 @@ type MenuItemProps = {
 function LargeItem({ item, active, open, onNavigate }: MenuItemProps) {
   return (
     <Reveal open={open} order={ITEM_ORDER[item.label]}>
-      <ItemLink item={item} active={active} onNavigate={onNavigate} className={`${ROW_BASE} min-h-[64px]`}>
+      <ItemLink item={item} active={active} onNavigate={onNavigate} className={`${ROW_BASE} min-h-[56px]`}>
         <Icon name={item.icon} className={`h-5 w-5 shrink-0 ${active ? "text-lime-300" : "text-emerald-300"}`} />
         <span className="min-w-0 flex-1">
-          <span className={`block text-2xl font-black leading-none tracking-[-0.03em] ${active ? "text-lime-300" : "text-white"}`}>{item.label}</span>
+          <span className={`block text-[22px] font-black leading-none tracking-[-0.03em] ${active ? "text-lime-300" : "text-white"}`}>{item.label}</span>
           {item.description && <span className="mt-1 block truncate text-xs text-emerald-100/70">{item.description}</span>}
         </span>
         {active ? <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-lime-300" /> : <Icon name="chevron" className="h-4 w-4 shrink-0 text-emerald-200/50" />}
@@ -145,13 +145,13 @@ export default function AppMenu({ open, onNavigate }: AppMenuProps) {
         </g>
       </svg>
 
-      <div className="relative mx-auto max-h-[calc(100dvh-4.5rem)] max-w-3xl overflow-y-auto px-4 pb-5 pt-1 sm:px-6">
+      <div className="relative mx-auto max-h-[calc(100dvh-4.5rem)] max-w-3xl overflow-y-auto px-4 pb-4 sm:px-6">
         {MENU_SECTIONS.map((section, index) => {
           const isLast = index === MENU_SECTIONS.length - 1;
           const Item = section.style === "large" ? LargeItem : CompactItem;
 
           return (
-            <div key={section.title} className="pt-5">
+            <div key={section.title} className="pt-4">
               <p className={GROUP_LABEL}>
                 <span aria-hidden="true" className="h-px w-5 bg-lime-300/70" />
                 {section.title}
@@ -167,13 +167,10 @@ export default function AppMenu({ open, onNavigate }: AppMenuProps) {
           );
         })}
 
-        <div className="pt-5">
-          <p className={GROUP_LABEL}>
-            <span aria-hidden="true" className="h-px w-5 bg-lime-300/70" />
-            Tentang
-          </p>
-          <p className="mt-2 max-w-prose text-xs leading-5 text-emerald-50/75">{ABOUT_TEXT}</p>
-        </div>
+        <p className="max-w-prose pt-4 text-xs leading-5 text-emerald-50/75">
+          <span className="font-extrabold text-emerald-300">Tentang · </span>
+          {ABOUT_TEXT}
+        </p>
       </div>
     </nav>
   );

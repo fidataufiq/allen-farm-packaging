@@ -1,4 +1,4 @@
-export type MenuIcon = "home" | "map" | "package" | "calculator" | "globe";
+export type MenuIcon = "home" | "leaf" | "map" | "package" | "calculator" | "globe";
 
 export type MenuItem = {
   label: string;
@@ -21,6 +21,7 @@ export const MENU_SECTIONS: MenuSection[] = [
     style: "large",
     items: [
       { label: "Beranda", description: "Laporan panen harian", href: "/", icon: "home" },
+      { label: "List Sayur", description: "Stok untuk pelanggan", href: "/list-sayur", icon: "leaf" },
       { label: "Denah", description: "Posisi tiap greenhouse", href: "/denah", icon: "map" },
     ],
   },

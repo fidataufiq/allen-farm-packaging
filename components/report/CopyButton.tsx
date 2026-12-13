@@ -5,6 +5,10 @@ type CopyButtonProps = {
   copied: boolean;
   disabled: boolean;
   onClick: () => void;
+  label?: string;
+  copiedLabel?: string;
+  emptyLabel?: string;
+  className?: string;
 };
 
 const COPIED_STYLE = "bg-[#EAF4EC] text-[#236942] dark:bg-emerald-500/15 dark:text-emerald-300";
@@ -31,14 +35,14 @@ const VARIANTS: Record<Variant, { base: string; ready: string; disabled: string;
   },
 };
 
-export default function CopyButton({ variant, copied, disabled, onClick }: CopyButtonProps) {
+export default function CopyButton({ variant, copied, disabled, onClick, label = "Salin laporan", copiedLabel = "✓ Laporan tersalin", emptyLabel, className = "" }: CopyButtonProps) {
   const style = VARIANTS[variant];
   const stateClass = copied ? COPIED_STYLE : disabled ? style.disabled : style.ready;
-  const label = copied ? "✓ Laporan tersalin" : disabled ? style.emptyLabel : "Salin laporan";
+  const text = copied ? copiedLabel : disabled ? (emptyLabel ?? style.emptyLabel) : label;
 
   return (
-    <button type="button" onClick={onClick} disabled={disabled} className={`${style.base} ${stateClass}`}>
-      {label}
+    <button type="button" onClick={onClick} disabled={disabled} className={`${style.base} ${stateClass} ${className}`}>
+      {text}
     </button>
   );
 }
