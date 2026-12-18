@@ -1,4 +1,4 @@
-type VegetableTileProps = {
+type VegetableRowProps = {
   name: string;
   value: number;
   onChange: (quantity: number) => void;
@@ -6,30 +6,30 @@ type VegetableTileProps = {
 
 const STEP_BUTTON = "flex h-12 w-11 shrink-0 touch-manipulation select-none items-center justify-center rounded-xl text-2xl font-bold leading-none transition active:scale-95 disabled:opacity-35";
 
-export default function VegetableTile({ name, value, onChange }: VegetableTileProps) {
+export default function VegetableRow({ name, value, onChange }: VegetableRowProps) {
   const available = value > 0;
 
   return (
-    <div
-      className={`relative rounded-2xl border-2 p-2.5 transition-colors duration-200 ${
-        available
-          ? "border-emerald-600 bg-white dark:border-emerald-500/70 dark:bg-[#111A15]"
-          : "border-dashed border-[#C9B79C] bg-white/50 bg-[repeating-linear-gradient(135deg,rgba(201,139,63,0.14)_0_6px,transparent_6px_12px)] dark:border-white/20 dark:bg-white/[0.03] dark:bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.05)_0_6px,transparent_6px_12px)]"
+    <li
+      className={`relative flex items-center justify-between gap-3 border-b border-dashed border-[#D9DFD3] px-3 py-2 transition-colors duration-200 last:border-b-0 dark:border-white/10 ${
+        available ? "" : "bg-[repeating-linear-gradient(135deg,rgba(201,139,63,0.12)_0_6px,transparent_6px_12px)] dark:bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.04)_0_6px,transparent_6px_12px)]"
       }`}
     >
-      {/* Stempel "kosong": menempel di sudut, tidak memakan ruang */}
-      {!available && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-2.5 right-2 rotate-3 rounded-md border-2 border-amber-600/70 bg-[#FFF6E0] px-1.5 py-px text-[11px] font-black uppercase tracking-wider text-amber-800 dark:border-amber-400/60 dark:bg-[#2A2312] dark:text-amber-300"
-        >
-          kosong
-        </span>
-      )}
+      {/* Penanda hijau di kiri untuk sayur yang ada */}
+      {available && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[3px] bg-emerald-600" />}
 
-      <p className={`truncate px-1 text-[15px] font-extrabold leading-tight ${available ? "text-[#14261C] dark:text-white" : "text-[#6B7A70] dark:text-slate-400"}`}>{name}</p>
+      <div className="min-w-0 flex-1">
+        <p className={`truncate text-base font-extrabold leading-tight ${available ? "text-[#14261C] dark:text-white" : "text-[#6B7A70] dark:text-slate-400"}`}>{name}</p>
 
-      <div className="mt-1.5 flex items-stretch gap-1">
+        {/* Stempel "kosong" */}
+        {!available && (
+          <span className="mt-1 inline-block -rotate-2 rounded-md border-2 border-amber-600/70 bg-[#FFF6E0] px-1.5 py-px text-[11px] font-black uppercase tracking-wider text-amber-800 dark:border-amber-400/60 dark:bg-[#2A2312] dark:text-amber-300">
+            kosong
+          </span>
+        )}
+      </div>
+
+      <div className="flex shrink-0 items-stretch gap-1">
         <button
           type="button"
           onClick={() => onChange(value - 1)}
@@ -41,7 +41,7 @@ export default function VegetableTile({ name, value, onChange }: VegetableTilePr
         </button>
 
         {/* Seluruh bantalan ini bisa diketuk untuk mengetik angka */}
-        <label className={`flex h-12 min-w-0 flex-1 cursor-text items-center justify-center rounded-xl transition-colors ${available ? "bg-[#E3F4A6] dark:bg-lime-300/20" : "bg-black/5 dark:bg-white/5"}`}>
+        <label className={`flex h-12 w-14 cursor-text items-center justify-center rounded-xl transition-colors ${available ? "bg-[#E3F4A6] dark:bg-lime-300/20" : "bg-black/5 dark:bg-white/5"}`}>
           <input
             type="text"
             inputMode="numeric"
@@ -63,6 +63,6 @@ export default function VegetableTile({ name, value, onChange }: VegetableTilePr
           +
         </button>
       </div>
-    </div>
+    </li>
   );
 }

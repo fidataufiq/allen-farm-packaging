@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import SubPage from "@/components/layout/SubPage";
 import CopyButton from "@/components/report/CopyButton";
+import StickyActionBar from "@/components/report/StickyActionBar";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { useVegetableList } from "@/hooks/useVegetableList";
+import { REPORT_PREVIEW_ID, scrollToReportPreview } from "@/lib/dom";
 import CrateMascot from "./CrateMascot";
 import GroupSection from "./GroupSection";
 import ModeSwitch from "./ModeSwitch";
@@ -70,18 +73,24 @@ function Summary({ available, empty, totalPacks, minAvailable, copied, onReset }
 type PreviewProps = {
   message: string;
   includeEmpty: boolean;
+  onModeChange: (includeEmpty: boolean) => void;
   ready: boolean;
   minAvailable: number;
 };
 
-// Pratinjau pesan, termasuk teks tebal seperti di WhatsApp
-function Preview({ message, includeEmpty, ready, minAvailable }: PreviewProps) {
+// Pratinjau pesan, termasuk teks tebal seperti di WhatsApp. Pilihan isi pesan ada di sini.
+function Preview({ message, includeEmpty, onModeChange, ready, minAvailable }: PreviewProps) {
   return (
-    <section className="overflow-hidden rounded-[24px] border border-white/90 bg-white/75 shadow-[0_12px_35px_rgba(35,66,43,0.07)] ring-1 ring-[#DCE8DC]/70 backdrop-blur-xl dark:border-white/5 dark:bg-slate-900/70 dark:shadow-none dark:ring-slate-800">
+    <section
+      id={REPORT_PREVIEW_ID}
+      className="scroll-mt-20 overflow-hidden rounded-[24px] border border-white/90 bg-white/75 shadow-[0_12px_35px_rgba(35,66,43,0.07)] ring-1 ring-[#DCE8DC]/70 backdrop-blur-xl dark:border-white/5 dark:bg-slate-900/70 dark:shadow-none dark:ring-slate-800"
+    >
       <div className="border-b border-[#EDF1EB] px-4 py-4 dark:border-slate-800">
         <p className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Preview pesan</p>
         <h3 className="mt-0.5 text-base font-black">List sayur WhatsApp</h3>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{includeEmpty ? "Sayur kosong ikut ditulis tebal." : "Sayur kosong tidak ikut dikirim."}</p>
+
+        <ModeSwitch includeEmpty={includeEmpty} onChange={onModeChange} className="mt-3" />
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{includeEmpty ? "Sayur kosong ikut ditulis tebal." : "Sayur kosong tidak ikut dikirim."}</p>
       </div>
 
       <div className="bg-[#F0F3F0] p-3.5 dark:bg-[#0B141A]">
@@ -124,33 +133,32 @@ export default function VegetableList() {
   }
 
   return (
-    <>
+    <SubPage
+      eyebrow="Untuk pelanggan"
+      title="List Sayur"
+      bottomBar={<StickyActionBar total={list.summary.available} copied={list.copied} disabled={!list.canCopy} copyLabels={copyLabels} onPreview={scrollToReportPreview} onCopy={list.copyMessage} />}
+    >
       <Summary available={list.summary.available} empty={list.summary.empty} totalPacks={list.summary.totalPacks} minAvailable={list.minAvailable} copied={list.copied} onReset={() => setConfirmingReset(true)} />
 
       {list.groups.map((group) => (
         <GroupSection key={group.title} group={group} counts={list.counts} onChange={list.setQuantity} />
       ))}
 
-      <Preview message={list.message} includeEmpty={list.includeEmpty} ready={list.canCopy} minAvailable={list.minAvailable} />
+      <Preview message={list.message} includeEmpty={list.includeEmpty} onModeChange={list.setIncludeEmpty} ready={list.canCopy} minAvailable={list.minAvailable} />
 
       {/* Desktop: kartu aksi di bawah preview */}
       <section className="hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800 sm:block">
         <div className="flex items-center justify-between gap-4">
-          <ModeSwitch includeEmpty={list.includeEmpty} onChange={list.setIncludeEmpty} className="w-80" />
+          <div>
+            <p className="text-sm font-black text-slate-900 dark:text-white">List sudah sesuai?</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Salin lalu tempel ke WhatsApp pelanggan.</p>
+          </div>
           <CopyButton variant="inline" copied={list.copied} disabled={!list.canCopy} onClick={list.copyMessage} {...copyLabels} />
         </div>
       </section>
 
-      {/* Mobile: ruang kosong supaya konten tidak tertutup bar bawah */}
-      <div aria-hidden="true" className="h-36 sm:hidden" />
-
-      {/* Mobile: bar menempel di bawah */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/80 bg-[#F7FAF5]/78 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_36px_rgba(20,48,29,0.13)] backdrop-blur-2xl dark:border-white/5 dark:bg-slate-950/80 dark:shadow-[0_-12px_36px_rgba(0,0,0,0.5)] sm:hidden">
-        <div className="mx-auto max-w-3xl space-y-2">
-          <ModeSwitch includeEmpty={list.includeEmpty} onChange={list.setIncludeEmpty} />
-          <CopyButton variant="block" className="min-h-12" copied={list.copied} disabled={!list.canCopy} onClick={list.copyMessage} {...copyLabels} />
-        </div>
-      </div>
+      {/* Mobile: ruang kosong supaya konten terakhir tidak tertutup bar bawah */}
+      <div aria-hidden="true" className="h-24 sm:hidden" />
 
       <ConfirmDialog
         open={confirmingReset}
@@ -160,6 +168,6 @@ export default function VegetableList() {
         onConfirm={confirmReset}
         onCancel={() => setConfirmingReset(false)}
       />
-    </>
+    </SubPage>
   );
 }

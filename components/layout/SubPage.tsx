@@ -8,10 +8,13 @@ type SubPageProps = {
   eyebrow: string;
   title: string;
   compact?: boolean;
+  // Bar yang menempel di bawah layar (HP). Dirender langsung di dalam <main>,
+  // di luar wadah konten, persis seperti di beranda.
+  bottomBar?: ReactNode;
   children: ReactNode;
 };
 
-export default function SubPage({ eyebrow, title, compact = false, children }: SubPageProps) {
+export default function SubPage({ eyebrow, title, compact = false, bottomBar, children }: SubPageProps) {
   return (
     <main className={`${PAGE_BACKGROUND} ${compact ? "flex flex-col" : ""}`}>
       <Header />
@@ -34,6 +37,8 @@ export default function SubPage({ eyebrow, title, compact = false, children }: S
       {/* Tombol tema melayang menutupi papan angka, jadi disembunyikan di mode compact.
           Di sana tema bisa diganti lewat menu. */}
       {!compact && <ThemeToggle />}
+
+      {bottomBar}
     </main>
   );
 }

@@ -11,7 +11,7 @@ type Stored = {
 };
 
 // List baru boleh disalin bila minimal sekian sayur ada isinya. Ubah ke 2 bila perlu.
-export const MIN_AVAILABLE = 1;
+export const MIN_AVAILABLE = 3;
 
 const STORAGE_KEY = "vegetable-list";
 const FALLBACK: Stored = { date: "", counts: {}, includeEmpty: true };
